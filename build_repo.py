@@ -127,16 +127,24 @@ def main():
     }
     INDEX_FILE.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # 生成 ECDSA P-256 签名（DER 格式，配合 openssl dgst -sha256 -verify 校验）
-    subprocess.run(
-        ["openssl", "dgst", "-sha256", "-sign", str(KEY_FILE), "-out", str(SIG_FILE), str(INDEX_FILE)],
+    # 生成 ECDSA P-256 签名并按 PlaidBox 官方格式做 Base64 编码（单行文本）
+    import base64
+    raw_sig = subprocess.run(
+        ["openssl", "dgst", "-sha256", "-sign", str(KEY_FILE), str(INDEX_FILE)],
         check=True,
-    )
-    # 自校验
-    subprocess.run(
-        ["openssl", "dgst", "-sha256", "-verify", str(PUB_FILE), "-signature", str(SIG_FILE), str(INDEX_FILE)],
-        check=True,
-    )
+        capture_output=True,
+    ).stdout
+    SIG_FILE.write_text(base64.b64encode(raw_sig).decode("ascii") + "\n", encoding="ascii")
+    # 解码回 DER 做自校验
+    tmp_der = ROOT / ".tmp_verify.sig"
+    tmp_der.write_bytes(base64.b64decode(SIG_FILE.read_text(encoding="ascii").strip()))
+    try:
+        subprocess.run(
+            ["openssl", "dgst", "-sha256", "-verify", str(PUB_FILE), "-signature", str(tmp_der), str(INDEX_FILE)],
+            check=True,
+        )
+    finally:
+        tmp_der.unlink(missing_ok=True)
     print(f"[✓] 已生成 {INDEX_FILE.name} 与 {SIG_FILE.name}（共 {len(packages)} 个应用）")
     print(f"[✓] 车机添加源地址: {base_url}/index.json")
 
