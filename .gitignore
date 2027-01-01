@@ -1,0 +1,4 @@
+# 切勿把签名私钥提交到 GitHub！
+repo.key
+.DS_Store
+__pycache__/
