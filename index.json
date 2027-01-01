@@ -5,7 +5,7 @@
     "name": "特斯拉工具大全源",
     "maintainer": "ai364395368",
     "homepage": "https://ai364395368.github.io/plaidbox-repo",
-    "updated_at": "2027-01-01T14:13:24Z",
+    "updated_at": "2027-01-01T14:23:10Z",
     "pubkey_ecdsa_p256_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAElwwp7tlVSXu3Bav7IQJwgueD21ED\nuYWvI4QUEvYZkFPY2BWZV+N3UYMYdEvGDHlarCkrxVi9XZB0bpyUq8NPhQ==\n-----END PUBLIC KEY-----\n",
     "pubkey_sha256": "6a728cad0208a0e991529145fdb15b2cdc26492c4f3464fc8d2a5b471dc79c37"
   },
@@ -74,13 +74,13 @@
         "dock"
       ],
       "switch_meta": {},
-      "version": "1.0.2",
+      "version": "1.0.3",
       "glyph": "AP",
       "color": "linear-gradient(135deg,#ff474d,#b91c1c)",
       "icon_url": "https://ai364395368.github.io/plaidbox-repo/icons/tool.wifi-hotspot.png",
-      "package_url": "https://ai364395368.github.io/plaidbox-repo/pkgs/tool.wifi-hotspot-1.0.2.tpkg.tar.gz",
-      "sha256": "2f004c99802abd44963a717fa38ea8a00dbad52552ab89857ee3b29cd84fb963",
-      "size_bytes": 13925,
+      "package_url": "https://ai364395368.github.io/plaidbox-repo/pkgs/tool.wifi-hotspot-1.0.3.tpkg.tar.gz",
+      "sha256": "f90be8deaad4120d4c6cedc040bda511ab9911d74a65373261894eb4fb6b3cac",
+      "size_bytes": 14062,
       "min_os_arch": "x86_64",
       "max_glibc": "2.34",
       "min_store_version": "2.9.0",
@@ -115,7 +115,7 @@
           "landscape"
         ]
       },
-      "changelog": "v1.0.2: 修复 PlaidBox 桥接调用 API（改用 appstore-bridge.js + TeslaAppStoreBridge.execHost）。\nv1.0.1: 补齐 Chromium 启动器 config 与 websocket.json，修复安装后无桌面图标入口的问题。\nv1.0.0: 首发版本，支持 AP 能力与依赖预检、热点启停、NAT 转发清理及租约列表查看。"
+      "changelog": "v1.0.3: 兼容 PlaidBox helper_args 单参数传递方式（拆分 ARGS），修复带参命令报 unknown-cmd。\nv1.0.2: 修复 PlaidBox 桥接调用 API（改用 appstore-bridge.js + TeslaAppStoreBridge.execHost）。\nv1.0.1: 补齐 Chromium 启动器 config 与 websocket.json，修复安装后无桌面图标入口的问题。\nv1.0.0: 首发版本，支持 AP 能力与依赖预检、热点启停、NAT 转发清理及租约列表查看。"
     },
     {
       "app_id": "tool.wireguard",
@@ -128,13 +128,13 @@
         "dock"
       ],
       "switch_meta": {},
-      "version": "1.0.2",
+      "version": "1.0.3",
       "glyph": "WG",
       "color": "linear-gradient(135deg,#3b82f6,#0f172a)",
       "icon_url": "https://ai364395368.github.io/plaidbox-repo/icons/tool.wireguard.png",
-      "package_url": "https://ai364395368.github.io/plaidbox-repo/pkgs/tool.wireguard-1.0.2.tpkg.tar.gz",
-      "sha256": "410803ea47f44b0a421f2b353d02663d2b80878ed599417270a776c26bb29d2c",
-      "size_bytes": 15193,
+      "package_url": "https://ai364395368.github.io/plaidbox-repo/pkgs/tool.wireguard-1.0.3.tpkg.tar.gz",
+      "sha256": "6449a4c34d64de5e372315f46882e79b730bf59dc5aca9089eb8f4352420c863",
+      "size_bytes": 15328,
       "min_os_arch": "x86_64",
       "max_glibc": "2.34",
       "min_store_version": "2.9.0",
@@ -169,7 +169,7 @@
           "landscape"
         ]
       },
-      "changelog": "v1.0.2: 修复 PlaidBox 桥接调用 API（改用 appstore-bridge.js + TeslaAppStoreBridge.execHost）。\nv1.0.1: 补齐 Chromium 启动器 config 与 websocket.json，修复安装后无桌面图标入口的问题。\nv1.0.0: 首发版本，支持 wg0.conf 编辑保存、内核/用户态模式自动检测、一键连接断开与握手/流量查看。"
+      "changelog": "v1.0.3: 兼容 PlaidBox helper_args 单参数传递方式（拆分 ARGS），修复带参命令报 unknown-cmd。\nv1.0.2: 修复 PlaidBox 桥接调用 API（改用 appstore-bridge.js + TeslaAppStoreBridge.execHost）。\nv1.0.1: 补齐 Chromium 启动器 config 与 websocket.json，修复安装后无桌面图标入口的问题。\nv1.0.0: 首发版本，支持 wg0.conf 编辑保存、内核/用户态模式自动检测、一键连接断开与握手/流量查看。"
     }
   ]
 }
