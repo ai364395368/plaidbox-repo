@@ -5,7 +5,7 @@
     "name": "我的自建源",
     "maintainer": "owner",
     "homepage": "https://ai364395368.github.io/plaidbox-repo",
-    "updated_at": "2027-01-01T13:03:10Z",
+    "updated_at": "2027-01-01T13:05:56Z",
     "pubkey_ecdsa_p256_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAElwwp7tlVSXu3Bav7IQJwgueD21ED\nuYWvI4QUEvYZkFPY2BWZV+N3UYMYdEvGDHlarCkrxVi9XZB0bpyUq8NPhQ==\n-----END PUBLIC KEY-----\n",
     "pubkey_sha256": "6a728cad0208a0e991529145fdb15b2cdc26492c4f3464fc8d2a5b471dc79c37"
   },
@@ -21,13 +21,13 @@
         "dock"
       ],
       "switch_meta": {},
-      "version": "1.0.6",
+      "version": "1.0.7",
       "glyph": "FSD",
       "color": "linear-gradient(135deg,#22d3ee,#3b82f6)",
       "icon_url": "https://ai364395368.github.io/plaidbox-repo/icons/root.fsd-manager.png",
-      "package_url": "https://ai364395368.github.io/plaidbox-repo/pkgs/root.fsd-manager-1.0.6.tpkg.tar.gz",
-      "sha256": "271405db0b2f34c304aa6b44ab648c6077edb9ab5a77e763efa2bc775a8a329c",
-      "size_bytes": 47489,
+      "package_url": "https://ai364395368.github.io/plaidbox-repo/pkgs/root.fsd-manager-1.0.7.tpkg.tar.gz",
+      "sha256": "d1d724fd86778258289c27fe6b128bb82117c60a7f56bd77b1b78d96dede21a6",
+      "size_bytes": 47553,
       "min_os_arch": "x86_64",
       "max_glibc": "2.34",
       "min_store_version": "2.9.0",
@@ -61,7 +61,7 @@
           "landscape"
         ]
       },
-      "changelog": "P1.0.6: 全新 Tesla Cockpit Minimal 风格与布局（哑光石墨黑 + Tesla Red 主题；由左侧竖栏改为顶部双层横向胶囊导航栏 + 顶栏集成服务重启胶囊；首页 3 列 Bento 分类磁贴、功能页 2 列对称卡片网格）。\nP1.0.5: 车机大屏触控 UI 视觉升级（毛玻璃顶栏、更大触控热区与发光开关、渐变 KPI 数字、模态框与 Toast 玻璃层次优化）；底层补丁逻辑与 P1.0.4 完全一致。\nP1.0.4: 新增「SR 显示增强 / 路口鸟瞰」（功能 id sr_enhance，默认门限 side=2，UI 可选 0/2/3）。适配 Tesla INFOZ 2026.26.300.12：libApVizGodot 18 处 dd + 10 处 hook + 新增段表/代码页（5648 B）+ 路口鸟瞰三块；ap_visualization.zip 4 个条目（shader + 3 套配色）原地改写；启用前校验原版 lib/zip SHA-256、相机区哈希、旧字节与产物 SHA-256，任何不符立即阻断；回滚逐层 umount、删副本并重启 apviz；一键清理/恢复原厂同步清理新增副本与挂载。保留 P1.0.3 的 15 个功能、域名拦截、一键清理、批量/延迟重启与一键恢复原厂。修正「配置变化不重启 GUI」：启用/停用时补重启 qtcar-carserver（QtCarServer 也加载 libQtCarUtils 并构造配置变化重启器），否则 Utils 补丁在 QtCarServer 进程内不生效；智能召唤 1000m 说明改为仅改车端上报值（实车 15m 限制不变）。并按 ZZctines 作者原方法落地：去掉 .base 基线（副本不存在才从原库复制、按开关在原副本 dd 打补丁/还原）、普通 umount（被映射占用时先 sv stop 再卸）、sv restart（不再 -w 0 / || true）、SR 按 lane-smooth 流程先停 apviz 再普通逐层 umount 并校验层数/哈希。\nP1.0.3: 移除本地假云端功能（回到 15 功能基线，不再包含 fakecloud 开关/伴生服务）；新增「维护/危险区」一键清理（只读预览 + 输入清理/CLEAN 二次确认，卸载四库 bind mount 后按白名单清理补丁副本/状态；不重启 QtCar、不改原厂库、不碰 USB-root fixip/.ssh）；status/apply/revert 改为懒创建，清理后不重建目录；保留 P1.0.1 的批量/延迟重启；新增「域名拦截」页：黑名单/白名单（只填黑=只拦黑；黑+白=白名单优先；只填白=只放行白、其余域名默认拒绝），DNS(dnsmasq 配置 bind mount) + TLS SNI(iptables) 双层，名单持久保存，拦截不自动启动，重启后需重新应用；一键清理会撤规则/挂载并清名单；新增「一键恢复原厂」：系统功能页底部，输入「原厂」或 FACTORY 二次确认后，独立后台脚本清除本管理器（补丁/状态/域名拦截/假云端）、PlaidBox（本体/全部应用/数据/日志）和 USB 固件写入（当前 fixip/revwatch/.ssh，恢复 authorized_keys 后删除），最后自动重启；只清这三类，不动个人数据、原厂库和系统设置；执行前需先拔掉 ESP32/USB 触发设备，服务器密钥与接口不在按钮范围内"
+      "changelog": "P1.0.7: 保留哑光石墨黑 + Tesla Red 配色与磨砂卡片质感，切回经典左侧菜单 + 右侧开关列表布局，并同步右上角版本号为 P1.0.7。\nP1.0.6: 全新 Tesla Cockpit Minimal 风格与布局（哑光石墨黑 + Tesla Red 主题；由左侧竖栏改为顶部双层横向胶囊导航栏 + 顶栏集成服务重启胶囊；首页 3 列 Bento 分类磁贴、功能页 2 列对称卡片网格）。\nP1.0.5: 车机大屏触控 UI 视觉升级（毛玻璃顶栏、更大触控热区与发光开关、渐变 KPI 数字、模态框与 Toast 玻璃层次优化）；底层补丁逻辑与 P1.0.4 完全一致。\nP1.0.4: 新增「SR 显示增强 / 路口鸟瞰」（功能 id sr_enhance，默认门限 side=2，UI 可选 0/2/3）。适配 Tesla INFOZ 2026.26.300.12：libApVizGodot 18 处 dd + 10 处 hook + 新增段表/代码页（5648 B）+ 路口鸟瞰三块；ap_visualization.zip 4 个条目（shader + 3 套配色）原地改写；启用前校验原版 lib/zip SHA-256、相机区哈希、旧字节与产物 SHA-256，任何不符立即阻断；回滚逐层 umount、删副本并重启 apviz；一键清理/恢复原厂同步清理新增副本与挂载。保留 P1.0.3 的 15 个功能、域名拦截、一键清理、批量/延迟重启与一键恢复原厂。修正「配置变化不重启 GUI」：启用/停用时补重启 qtcar-carserver（QtCarServer 也加载 libQtCarUtils 并构造配置变化重启器），否则 Utils 补丁在 QtCarServer 进程内不生效；智能召唤 1000m 说明改为仅改车端上报值（实车 15m 限制不变）。并按 ZZctines 作者原方法落地：去掉 .base 基线（副本不存在才从原库复制、按开关在原副本 dd 打补丁/还原）、普通 umount（被映射占用时先 sv stop 再卸）、sv restart（不再 -w 0 / || true）、SR 按 lane-smooth 流程先停 apviz 再普通逐层 umount 并校验层数/哈希。\nP1.0.3: 移除本地假云端功能（回到 15 功能基线，不再包含 fakecloud 开关/伴生服务）；新增「维护/危险区」一键清理（只读预览 + 输入清理/CLEAN 二次确认，卸载四库 bind mount 后按白名单清理补丁副本/状态；不重启 QtCar、不改原厂库、不碰 USB-root fixip/.ssh）；status/apply/revert 改为懒创建，清理后不重建目录；保留 P1.0.1 的批量/延迟重启；新增「域名拦截」页：黑名单/白名单（只填黑=只拦黑；黑+白=白名单优先；只填白=只放行白、其余域名默认拒绝），DNS(dnsmasq 配置 bind mount) + TLS SNI(iptables) 双层，名单持久保存，拦截不自动启动，重启后需重新应用；一键清理会撤规则/挂载并清名单；新增「一键恢复原厂」：系统功能页底部，输入「原厂」或 FACTORY 二次确认后，独立后台脚本清除本管理器（补丁/状态/域名拦截/假云端）、PlaidBox（本体/全部应用/数据/日志）和 USB 固件写入（当前 fixip/revwatch/.ssh，恢复 authorized_keys 后删除），最后自动重启；只清这三类，不动个人数据、原厂库和系统设置；执行前需先拔掉 ESP32/USB 触发设备，服务器密钥与接口不在按钮范围内"
     }
   ]
 }
